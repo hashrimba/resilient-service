@@ -1,0 +1,17 @@
+name: resilient-service
+
+services:
+  app:
+    image: resilient-service:v1
+    pull_policy: never
+    ports:
+      - "127.0.0.1::8080"
+    cpus: 0.5
+    mem_limit: 128m
+    stop_grace_period: 35s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "/app/healthcheck.py"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
